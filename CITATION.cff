@@ -6,6 +6,10 @@ date-released: 2026-12-28
 authors:
   - family-names: Mehmood
     given-names: Kaleem
+    orcid: "https://orcid.org/0000-0002-7996-8684"
     affiliation: "University of Swat"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
+doi: 10.5281/zenodo.25720078
 repository-code: "https://github.com/kmkamilkhel/malakand-fire-dashboard"

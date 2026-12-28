@@ -279,7 +279,7 @@ function page(notes) {
 $("tab-dash").onclick = () => page(false); $("tab-notes").onclick = () => page(true);
 $("page-notes").innerHTML = notesHTML(F, L0, B);
 $("foot").textContent = `Prepared by Kaleem Mehmood, University of Swat. Built ${longDate(L0.built)}${L0.fetched ? ", FIRMS data downloaded " + longDate(L0.fetched) : ""}. ${credit}`;
-const DOI = "";       // DOI of the published detection table
+const DOI = "10.5281/zenodo.25720078";       // DOI of the published detection table
 $("cite").textContent = "Mehmood, K. (2026). Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026 (version 1.0) [Data set]. "
   + (DOI ? `Zenodo. https://doi.org/${DOI}` : "https://kmkamilkhel.github.io/malakand-fire-dashboard/");
 $("cite-copy").onclick = async () => {

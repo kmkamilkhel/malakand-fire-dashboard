@@ -8,6 +8,7 @@ import pandas as pd
 VERSION = "1.0"
 OUT = c.ROOT / "release" / f"malakand_fire_detections_v{VERSION}"
 AUTHOR = "Kaleem Mehmood"
+DOI = "10.5281/zenodo.25720078"      # a new version of the record needs its own DOI
 FIELDS = [  # name, type, unit, meaning
     ("detection_id", "text", "", "Unique record name: sensor, date, time, latitude, longitude"),
     ("sensor", "text", "", "MODIS, VIIRS S-NPP, VIIRS NOAA-20 or VIIRS NOAA-21"),
@@ -111,6 +112,8 @@ Files: `malakand_fire_detections.csv` ({len(t):,} rows, UTF-8, comma separated),
 ## Sources and licence
 
 This table is released under CC BY 4.0. Please cite it and the sources:
+
+- Mehmood, K. (2026). Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026 (version {VERSION}) [Data set]. Zenodo. https://doi.org/{DOI}
 
 - NASA FIRMS: MODIS standard product MCD14ML (doi:10.5067/FIRMS/MODIS/MCD14ML) and VIIRS 375 m Collection 2 active fire products. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).
 - OCHA COD-AB Pakistan v01 (CC BY-IGO), district and tehsil boundaries, modified.

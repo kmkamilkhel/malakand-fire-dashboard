@@ -54,6 +54,12 @@ Images are read from open STAC catalogues without an account: Sentinel-2 from 20
 The page and the table work without these steps. Steps 01 to 04 need the prepared input layers, which are not in this repository: district and tehsil polygons (fields `district`, `tehsil`, `area_km2`), a 100 m mean elevation grid and a land cover grid in an equal-area projection, the FIRMS country archive to 2024, the MCD64A1 archive and the global fire-event file (Su, 2026). The build stops if the S-NPP count for 2012 to 2024 differs from the checked value (5,263); change `REFERENCE_TOTAL` for another area.
 `burn_severity.py` needs none of these and can be used for a fire in any region. All scripts were tested on Windows only.
 
+## How to cite
+
+Mehmood, K. (2026). Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026 (version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25720078
+
+Please also cite NASA FIRMS and the other sources above.
+
 ## Licence
 
 Code: MIT (`LICENSE`). Detection table, page data (`dashboard/data/`), text and figures: CC BY 4.0 (`LICENSE-data.md`). The sources above keep their own terms.
