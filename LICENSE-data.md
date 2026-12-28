@@ -1,6 +1,6 @@
 # Licence for data, text and figures
 
-The detection table in `release/`, the text of the dashboard and the figures are released under the
+The detection table in `release/`, the page data in `dashboard/data/`, the text of the dashboard and the figures are released under the
 Creative Commons Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/).
 
 (c) 2026 Kaleem Mehmood, University of Swat
