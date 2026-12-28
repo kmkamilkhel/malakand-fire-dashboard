@@ -279,6 +279,15 @@ function page(notes) {
 $("tab-dash").onclick = () => page(false); $("tab-notes").onclick = () => page(true);
 $("page-notes").innerHTML = notesHTML(F, L0, B);
 $("foot").textContent = `Prepared by Kaleem Mehmood, University of Swat. Built ${longDate(L0.built)}${L0.fetched ? ", FIRMS data downloaded " + longDate(L0.fetched) : ""}. ${credit}`;
+const DOI = "";       // DOI of the published detection table
+$("cite").textContent = "Mehmood, K. (2026). Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026 (version 1.0) [Data set]. "
+  + (DOI ? `Zenodo. https://doi.org/${DOI}` : "https://kmkamilkhel.github.io/malakand-fire-dashboard/");
+$("cite-copy").onclick = async () => {
+  const b = $("cite-copy");
+  try { await navigator.clipboard.writeText($("cite").textContent); b.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("cite")); b.textContent = "Selected, press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy citation"; }, 2500);
+};
 let timer; addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 200); });
 setYears(false); draw();
 if (location.hash === "#notes") page(true);
