@@ -1,7 +1,9 @@
 # Malakand Fire Dashboard
 
 Satellite fire detections (NASA FIRMS) in the ten districts of Malakand Division, Khyber Pakhtunkhwa, Pakistan.
-Open `dashboard/index.html` in a browser. No server is needed; only the background map uses the internet.
+**Online: https://kmkamilkhel.github.io/malakand-fire-dashboard/**
+
+To use it on your computer, open `dashboard/index.html` in a browser. No server is needed; only the background map uses the internet.
 
 ## Update the data
 
@@ -9,6 +11,8 @@ Open `dashboard/index.html` in a browser. No server is needed; only the backgrou
 2. Copy `config/paths.example.json` to `config/paths.json`, enter the input locations and run `python scripts/01_collect_inputs.py` once.
 3. Put your FIRMS MAP_KEY in `config/firms_key.txt` (one line). Git ignores this file.
 4. Run `update.bat`. It runs steps 02, 02b and 03 and opens the page. Step 02b needs a free NASA Earthdata login in the `.netrc` (or `_netrc`) file of your home folder.
+
+The online page is updated when changed files in `dashboard/` are pushed to `main`.
 
 Downloads can be stopped and started again; finished pieces are kept. FIRMS allows 5,000 transactions in 10 minutes, so the first full download takes about 45 minutes.
 
