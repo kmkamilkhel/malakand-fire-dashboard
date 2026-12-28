@@ -1,14 +1,18 @@
 # Malakand Fire Dashboard
 
 Satellite fire detections (NASA FIRMS) in the ten districts of Malakand Division, Khyber Pakhtunkhwa, Pakistan.
-Open `dashboard/index.html` in a browser. No server is needed; only the background map uses the internet.
+**Online: https://kmkamilkhel.github.io/malakand-fire-dashboard/**
+
+To use it on your computer, open `dashboard/index.html` in a browser. No server is needed; the terrain picture is included, and the OpenStreetMap background is offered only on the online page.
 
 ## Update the data
 
 1. Create the environment once: `conda env create -f environment.yml --solver libmamba`
-2. Copy `config/paths.example.json` to `config/paths.json`, enter the input locations and run `python scripts/01_collect_inputs.py` once.
+2. Copy `config/paths.example.json` to `config/paths.json`, enter the input locations and run `python scripts/01_collect_inputs.py` and `python scripts/02c_fire_events.py` once, in the environment `malakandfire`.
 3. Put your FIRMS MAP_KEY in `config/firms_key.txt` (one line). Git ignores this file.
 4. Run `update.bat`. It runs steps 02, 02b and 03 and opens the page. Step 02b needs a free NASA Earthdata login in the `.netrc` (or `_netrc`) file of your home folder.
+
+The online page is updated when changed files in `dashboard/` are pushed to `main`.
 
 Downloads can be stopped and started again; finished pieces are kept. FIRMS allows 5,000 transactions in 10 minutes, so the first full download takes about 45 minutes.
 
@@ -31,9 +35,9 @@ Downloads can be stopped and started again; finished pieces are kept. FIRMS allo
 
     python scripts/burn_severity.py --boundary fire.shp --start 2025-06-08 --end 2025-06-13 --name "Batkhela fire"
 
-Give a fire boundary (Shapefile, GeoPackage, GeoJSON or KML) and the fire dates. The result is a two-page `report.pdf`, rasters of dNBR, RBR and severity class, and a table of areas, in `outputs/burn_severity/`.
+Run it in the environment `malakandfire`. Give a fire boundary (Shapefile, GeoPackage, GeoJSON or KML) and the fire dates. The result is a two-page `report.pdf`, rasters of dNBR, RBR and severity class, and a table of areas, in `outputs/burn_severity/`.
 Images are read from open STAC catalogues without an account: Sentinel-2 from 2017, Landsat before that (`--sensor landsat` to force it). `--window` sets the number of days searched before and after the fire (45).
-`examples/` holds a test boundary, `batkhela_june_2025.geojson`, and its report. The boundary is drawn from MODIS burned pixels, not a surveyed line. The severity classes are not calibrated with field plots in Pakistan.
+`examples/` holds a test boundary, `batkhela_june_2025.geojson`, and its report, made with `--boundary examples/batkhela_june_2025.geojson` and the dates and name above. The boundary is drawn from MODIS burned pixels, not a surveyed line. The severity classes are not calibrated with field plots in Pakistan.
 
 ## Data
 
@@ -47,12 +51,12 @@ Images are read from open STAC catalogues without an account: Sentinel-2 from 20
 | Elevation and terrain | Copernicus DEM GLO-30 | free, with attribution |
 | Burn severity images | Sentinel-2 L2A (Copernicus), Landsat Collection 2 (USGS) | open, with attribution |
 
-The page and the table work without these steps. Steps 01 to 04 need the prepared input layers, which are not in this repository: district and tehsil polygons (fields `district`, `tehsil`, `area_km2`), a 100 m mean elevation grid and a land cover grid in an equal-area projection, the FIRMS country archive to 2024 and the MCD64A1 archive. The build stops if the S-NPP count for 2012 to 2024 differs from the checked value (5,263); change `REFERENCE_TOTAL` for another area.
-`burn_severity.py` needs none of these and works anywhere.
+The page and the table work without these steps. Steps 01 to 04 need the prepared input layers, which are not in this repository: district and tehsil polygons (fields `district`, `tehsil`, `area_km2`), a 100 m mean elevation grid and a land cover grid in an equal-area projection, the FIRMS country archive to 2024, the MCD64A1 archive and the global fire-event file (Su, 2026). The build stops if the S-NPP count for 2012 to 2024 differs from the checked value (5,263); change `REFERENCE_TOTAL` for another area.
+`burn_severity.py` needs none of these and can be used for a fire in any region. All scripts were tested on Windows only.
 
 ## Licence
 
-Code: MIT (`LICENSE`). Detection table, text and figures: CC BY 4.0 (`LICENSE-data.md`). The sources above keep their own terms.
+Code: MIT (`LICENSE`). Detection table, page data (`dashboard/data/`), text and figures: CC BY 4.0 (`LICENSE-data.md`). The sources above keep their own terms.
 
 ## Author
 

@@ -112,9 +112,9 @@ Files: `malakand_fire_detections.csv` ({len(t):,} rows, UTF-8, comma separated),
 
 This table is released under CC BY 4.0. Please cite it and the sources:
 
-- NASA FIRMS: MODIS standard product MCD14ML (doi:10.5067/FIRMS/MODIS/MCD14ML) and VIIRS 375 m Collection 2 active fire products.
+- NASA FIRMS: MODIS standard product MCD14ML (doi:10.5067/FIRMS/MODIS/MCD14ML) and VIIRS 375 m Collection 2 active fire products. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).
 - OCHA COD-AB Pakistan v01 (CC BY-IGO), district and tehsil boundaries, modified.
-- ESA WorldCover 2021 v200 (CC BY 4.0), doi:10.5281/zenodo.7254221.
+- ESA WorldCover 2021 v200 (CC BY 4.0), doi:10.5281/zenodo.7254221. (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
 - Elevation: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
 """, encoding="utf8", newline="\n")
     c.log(f"release table v{VERSION}: {len(t)} of {n_all} records", "release")
