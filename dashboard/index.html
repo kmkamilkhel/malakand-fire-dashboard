@@ -71,7 +71,11 @@
   <section class="card">
     <h2>Largest fire events in the selection</h2>
     <p class="hint top0">Groups of VIIRS detections that belong together in space and time, 2012 to 2025. The size is the area of the detected fire pixels, not a surveyed burn scar. Click a row to see the place on the map.</p>
-    <div class="scroll"><table id="events"><thead><tr><th>Start</th><th>End</th><th>District</th><th>Tehsil</th><th>Size, km²</th><th>Days</th><th>Elevation, m</th></tr></thead><tbody></tbody></table></div>
+    <div class="row check"><label>Burn in satellite images<select id="f-burn" form="filters">
+      <option value="-1">All fire events</option><option value="1">Burn seen</option><option value="2">No burn seen</option><option value="0">No clear image</option></select></label>
+      <p id="burn-sum" aria-live="polite"></p></div>
+    <p class="hint">Sentinel-2 and Landsat images before and after each fire were compared. "No burn seen" does not mean that there was no fire: small fires and fires under trees can stay invisible. This choice changes this list and the fire events on the map only.</p>
+    <div class="scroll"><table id="events"><thead><tr><th>Start</th><th>End</th><th>District</th><th>Tehsil</th><th>Size, km²</th><th>Days</th><th>Elevation, m</th><th class="l">Burn in images</th></tr></thead><tbody></tbody></table></div>
   </section>
 </main>
 

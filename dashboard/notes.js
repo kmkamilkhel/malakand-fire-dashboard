@@ -34,6 +34,13 @@ function notesHTML(F, L0, B0) {
 <li>One real fire can be split into several events, and neighbouring fires can be joined. The accompanying ${link("https://doi.org/10.5194/essd-2026-387", "paper")} was still under review when this page was made.</li>
 <li>Of the ${EVENTS.length} events, ${EVENTS.filter(e => e[8] & 1).length} have fewer than 5 fire pixels. The dataset marks these as weakly supported. They are shown here, but the list of largest events contains the larger ones.</li></ul></section>
 
+<section><h2>Burn in satellite images</h2><ul>
+<li>For each fire event, images from before and after the fire were compared with a burn index (dNBR): Sentinel-2 where enough images exist from 2018, Landsat for the other fires.</li>
+<li>"Burn seen" means that the share of the fire area with dNBR of 0.10 or more is higher than at almost all similar places without fire (95 of 100, for the same sensor and season), and higher than at each comparison place of that fire. This keeps seasonal drying of the vegetation from counting as a burn.</li>
+<li>Of the ${EVENTS.length} events, ${EVENTS.filter(e => e[10] === 1).length} show a burn, ${EVENTS.filter(e => e[10] === 2).length} do not and ${EVENTS.filter(e => !e[10]).length} have no clear image. About 3 to 4 of 100 comparison places without fire also passed the rule. The number of fires with a burn changes to 428 with a looser limit (90 of 100) and to 259 with a stricter one (99 of 100).</li>
+<li><b>"No burn seen" is not a false detection.</b> Small fires, light surface fires under trees and quick regrowth can hide a burn. In Bar Swat, Lower Chitral and Upper Dir fewer than half of the fires with clear images show one.</li>
+<li>The limits have not been checked in the field yet. Images: Copernicus Sentinel-2 and USGS Landsat Collection 2.</li></ul></section>
+
 <section><h2>Elevation zones and tehsils</h2><ul>
 <li>Elevation is read at the pixel centre from the Copernicus DEM (100 m mean). In steep terrain a 375 m pixel can span several hundred metres of height, so detections near a zone limit are uncertain.</li>
 <li>Zone names (scrub, chir pine, temperate, subalpine) describe the usual vegetation belt of the Division. They do not identify the vegetation that burned.</li>

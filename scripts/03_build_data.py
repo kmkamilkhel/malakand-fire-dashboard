@@ -186,9 +186,20 @@ def fire_events(dist, teh):
     d = pd.read_csv(c.RAW / "fire_events" / "events.csv")
     d["elevation"] = sample_elevation(gpd.GeoDataFrame(d, geometry=gpd.points_from_xy(d.ign_lon, d.ign_lat), crs=4326))
     names, keys = dist.district.tolist(), list(zip(teh.district, teh.tehsil))
-    write_js("events", [[a, b, round(x, 4), round(y, 4), names.index(k), keys.index((k, t)), round(s, 2), int(n), int(q), int(e)]
-                        for a, b, x, y, k, t, s, n, q, e in zip(d.start_date, d.end_date, d.ign_lon, d.ign_lat, d.district,
-                                                                d.tehsil, d.area_km2, d.duration_days, d.quality_flag, d.elevation)])
+    # result of the burn check (05c): 0 not checked or no clear image, 1 burn seen, 2 no burn seen; changed share in %; image source
+    d["burn"], d["share"], d["image"] = 0, 0, 0
+    checked = c.ROOT / "outputs" / "burn_check" / "burn_check_fires.csv"
+    if checked.exists():
+        k = pd.read_csv(checked).set_index("fire_id").reindex(d.fire_id)
+        d["burn"] = k.result.map({"Burn seen": 1, "No burn seen": 2}).fillna(0).astype(int).values
+        d["share"] = (100 * k.share10).fillna(0).round().astype(int).values
+        d["image"] = (k.sensor == "Landsat").astype(int).values
+    else:
+        print("No burn check result found: the page shows the fire events as not checked")
+    write_js("events", [[a, b, round(x, 4), round(y, 4), names.index(k), keys.index((k, t)), round(s, 2), int(n), int(q), int(e), int(u), int(v), int(w)]
+                        for a, b, x, y, k, t, s, n, q, e, u, v, w in zip(d.start_date, d.end_date, d.ign_lon, d.ign_lat, d.district,
+                                                                         d.tehsil, d.area_km2, d.duration_days, d.quality_flag, d.elevation,
+                                                                         d.burn, d.share, d.image)])
 
 
 def write_js(name, obj):
