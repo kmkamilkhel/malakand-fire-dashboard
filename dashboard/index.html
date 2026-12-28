@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malakand Fire Dashboard</title>
+<meta name="description" content="Satellite fire detections, burned area and fire events in Malakand Division, Pakistan, by district, tehsil, elevation and land cover.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 28 11 10l5 8 5-11 10 21z' fill='%232b3a42'/%3E%3Ccircle cx='21' cy='7' r='4' fill='%23d55e00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Malakand Fire Dashboard</h1><p>A quarter century of satellite fire records from the Swat, Dir, Buner and Chitral mountains</p></div>
+    <nav aria-label="Pages">
+      <button id="tab-dash" aria-pressed="true">Dashboard</button>
+      <button id="tab-notes" aria-pressed="false">Notes and limits</button>
+    </nav>
+  </div>
+  <div id="ridge"></div>
+</header>
+
+<main id="page-dash">
+  <p id="lead" class="lead" aria-live="polite"></p>
+  <div id="warning" class="warning" hidden></div>
+  <form class="filters" id="filters">
+    <label>Sensor<select id="f-sensor"></select></label>
+    <label>From year<select id="f-y0"></select></label>
+    <label>To year<select id="f-y1"></select></label>
+    <label>District<select id="f-dist"></select></label>
+    <label>Elevation zone<select id="f-zone"></select></label>
+    <label>Main land cover<select id="f-lc"></select></label>
+    <label>Confidence<select id="f-conf">
+      <option value="1">Nominal and high</option><option value="2">High only</option><option value="0">All levels</option></select></label>
+    <button type="reset">Reset all</button>
+    <fieldset id="f-months"><legend>Months (none selected = all)</legend></fieldset>
+  </form>
+
+  <section class="tiles">
+    <div><span>Fire detections</span><b id="k-n"></b><small id="k-n2"></small></div>
+    <div><span>Days with detections</span><b id="k-days"></b><small id="k-days2"></small></div>
+    <div><span>Burned area (MODIS)</span><b id="k-ba"></b><small id="k-ba2"></small></div>
+    <div><span>Peak month</span><b id="k-month"></b><small id="k-month2"></small></div>
+    <div><span>District with most</span><b id="k-dist"></b><small id="k-dist2"></small></div>
+    <div><span>Largest fire event</span><b id="k-ev"></b><small id="k-ev2"></small></div>
+  </section>
+
+  <div class="grid">
+    <section class="card mapcard"><h2>Where fires are detected</h2><div id="map"></div><div id="legend" class="legend"></div></section>
+    <div class="col">
+      <section class="card"><h2>Detections per year</h2><div id="c-year" class="chart"></div><p class="hint" id="year-note"></p></section>
+      <section class="card"><h2>Burned area per year, km²</h2><div id="c-burn" class="chart"></div><p class="hint" id="burn-note"></p></section>
+      <section class="card"><h2>Detections per month, all selected years</h2><div id="c-month" class="chart"></div><p class="hint">Click a bar to filter by that year or month. Click again to undo.</p></section>
+    </div>
+  </div>
+
+  <section class="card"><h2>Fire calendar</h2><p class="hint top0">Detections in each month of each year. Winter and early summer are usually the most active.</p><div class="scroll" id="calendar"></div></section>
+
+  <div class="grid even">
+    <section class="card"><h2>Elevation zones</h2><div id="c-zone"></div><p class="hint">Elevation of the pixel centre. Zone names describe the usual vegetation belt, not the vegetation that burned.</p></section>
+    <section class="card"><h2>Main land cover of the pixel (2021)</h2><div id="c-lc"></div></section>
+  </div>
+
+  <section class="card">
+    <div class="row"><h2>Districts and tehsils</h2><div><button id="t-dist" type="button" aria-pressed="true">Districts</button> <button id="t-teh" type="button" aria-pressed="false">Tehsils</button> <button id="csv" type="button">Download detections (CSV)</button></div></div>
+    <div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+    <p class="hint">Click a row to select that district.</p>
+  </section>
+
+  <section class="card">
+    <h2>Largest fire events in the selection</h2>
+    <p class="hint top0">Groups of VIIRS detections that belong together in space and time, 2012 to 2025. The size is the area of the detected fire pixels, not a surveyed burn scar. Click a row to see the place on the map.</p>
+    <div class="scroll"><table id="events"><thead><tr><th>Start</th><th>End</th><th>District</th><th>Tehsil</th><th>Size, km²</th><th>Days</th><th>Elevation, m</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<main id="page-notes" class="notes" hidden></main>
+<div id="tip" role="status" hidden></div>
+<footer id="foot"></footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/fires.js"></script>
+<script src="data/burned.js"></script>
+<script src="data/events.js"></script>
+<script src="data/layers.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# FIRMS key: never commit
+config/firms_key.txt
+config/*key*
+!config/firms_key.example.txt
+.env
+config/paths.json
+# data and logs that can be rebuilt
+data/raw/
+data/processed/
+logs/
+__pycache__/
+*.tmp
+outputs/

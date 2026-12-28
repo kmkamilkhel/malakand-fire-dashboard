@@ -1,0 +1,9 @@
+{
+  "districts": "folder/malakand_districts.shp",
+  "worldcover": "folder/lulc_worldcover_2021_10m.tif",
+  "firms_archive": "folder/FIRMS_country",
+  "tehsils": "folder/malakand_tehsils.shp",
+  "elevation": "folder/dem_mean_100m.tif",
+  "burned_area": "folder/mcd64a1",
+  "fire_events": "folder/global_fire_events_2012_2025_260805.parquet"
+}

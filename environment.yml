@@ -1,0 +1,28 @@
+name: malakandfire
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pandas
+  - geopandas
+  - pyogrio
+  - rasterio
+  - libgdal-hdf4
+  - pyarrow
+  - requests
+  - tqdm
+  - pillow
+  - matplotlib-base
+  - pystac-client
+  - odc-geo
+  - planetary-computer
+  - cartopy
+  - cmcrameri<2
+  - matplotlib-scalebar
+  - scipy
+  - pypdf
+  - rioxarray
+  - pip
+  - pip:
+      - eofigs==0.2.2

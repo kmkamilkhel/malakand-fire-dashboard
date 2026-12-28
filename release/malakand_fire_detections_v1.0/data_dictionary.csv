@@ -1,0 +1,22 @@
+field,type,unit,description
+detection_id,text,,"Unique record name: sensor, date, time, latitude, longitude"
+sensor,text,,"MODIS, VIIRS S-NPP, VIIRS NOAA-20 or VIIRS NOAA-21"
+satellite,text,,Satellite code or name as given by FIRMS
+date_utc,date,YYYY-MM-DD,"Acquisition date, UTC"
+time_utc,text,HH:MM,"Acquisition time, UTC"
+datetime_pkt,text,YYYY-MM-DD HH:MM,"Acquisition date and time in Pakistan Standard Time (UTC + 5 hours; daylight saving of 2002, 2008 and 2009 not applied)"
+latitude,number,"degrees, WGS 84",Latitude of the pixel centre
+longitude,number,"degrees, WGS 84",Longitude of the pixel centre
+scan_km,number,km,Pixel size across the track
+track_km,number,km,Pixel size along the track
+day_night,text,,"D day, N night, as given by FIRMS"
+frp_mw,number,MW,Fire radiative power of the pixel
+confidence_firms,text,,"Original FIRMS value: percent for MODIS; l, n or h for VIIRS"
+confidence_level,text,,"low, nominal or high. MODIS: below 30 low, 30 to 79 nominal, 80 and above high"
+firms_type,integer,,FIRMS hot spot type; 0 = presumed vegetation fire. Other types were removed
+firms_version,text,,Collection and version as given by FIRMS
+district,text,,District that holds the pixel centre
+tehsil,text,,Tehsil that holds the pixel centre
+elevation_m,integer,m,"Copernicus DEM GLO-30, 100 m mean, at the pixel centre"
+land_cover,text,,ESA WorldCover 2021 class that covers most of the pixel (scan by track)
+land_cover_share_pct,integer,percent,Share of the pixel covered by that class
