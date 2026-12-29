@@ -42,7 +42,7 @@ Files: `malakand_fire_detections.csv` (16,120 rows, UTF-8, comma separated), `da
 | confidence_firms | - | Original FIRMS value: percent for MODIS; l, n or h for VIIRS |
 | confidence_level | - | low, nominal or high. MODIS: below 30 low, 30 to 79 nominal, 80 and above high |
 | firms_type | - | FIRMS hot spot type; 0 = presumed vegetation fire. Other types were removed |
-| firms_version | - | Collection and version as given by FIRMS |
+| firms_version | - | Version label as given by FIRMS; all MODIS records are Collection 6.1 whatever the label |
 | district | - | District that holds the pixel centre |
 | tehsil | - | Tehsil that holds the pixel centre |
 | elevation_m | m | Copernicus DEM GLO-30, 100 m mean, at the pixel centre |
@@ -54,7 +54,7 @@ Files: `malakand_fire_detections.csv` (16,120 rows, UTF-8, comma separated), `da
 - A record is a pixel with at least one fire. It is not a count of separate fires and not a burned area.
 - Do not add sensors together: they often see the same fire.
 - Fires can be missed because of cloud, smoke, dense canopy, terrain, small size or the time between overpasses.
-- FIRMS labels the MODIS records as version 6.03 up to December 2022 and 61.03 from January 2023 (field `firms_version`). A small effect of this change on the counts cannot be excluded.
+- All MODIS records in this table are standard data of Collection 6.1, as confirmed by the FIRMS team (https://forum.earthdata.nasa.gov/viewtopic.php?t=8461). The field `firms_version` keeps the label of the source files: 6.03 up to December 2022 and 61.03 from January 2023. The two labels do not mean two collections.
 - MODIS had mainly one satellite (Terra) before mid-2002. The VIIRS records start in 2012 (S-NPP), 2018 (NOAA-20) and 2023 (NOAA-21).
 - Land cover is from 2021 and is applied to all years. It does not prove which vegetation burned.
 - The present districts are applied to all years. Bar Swat (Upper Swat) consists of Matta, Bahrain and Khwazakhela tehsils, as notified in January 2026. Central Dir is not shown separately.
@@ -65,7 +65,7 @@ This table is released under CC BY 4.0. Please cite it and the sources:
 
 - Mehmood, K. (2026). Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026 (version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25720078
 
-- NASA FIRMS: MODIS standard product MCD14ML (doi:10.5067/FIRMS/MODIS/MCD14ML) and VIIRS 375 m Collection 2 active fire products. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).
+- NASA FIRMS: MODIS standard product MCD14ML, Collection 6.1 (doi:10.5067/FIRMS/MODIS/MCD14ML) and VIIRS 375 m Collection 2 active fire products. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).
 - OCHA COD-AB Pakistan v01 (CC BY-IGO), district and tehsil boundaries, modified.
 - ESA WorldCover 2021 v200 (CC BY 4.0), doi:10.5281/zenodo.7254221. (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
 - Elevation: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.

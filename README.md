@@ -43,7 +43,7 @@ Images are read from open STAC catalogues without an account: Sentinel-2 from 20
 
 | Layer | Source | Licence |
 |---|---|---|
-| Fire detections | NASA FIRMS: MODIS standard product (version 6.03 to 2022, 61.03 from 2023), VIIRS S-NPP, NOAA-20 and NOAA-21 375 m C2 | open, cite NASA FIRMS |
+| Fire detections | NASA FIRMS: MODIS standard product MCD14ML, Collection 6.1; VIIRS S-NPP, NOAA-20 and NOAA-21 375 m C2 | open, cite NASA FIRMS |
 | Burned area | NASA MCD64A1 v061 (doi:10.5067/MODIS/MCD64A1.061) | open, cite NASA |
 | Fire events | Su (2026), version of 5 August 2026, doi:10.5281/zenodo.21807914 | CC BY 4.0 |
 | Districts and tehsils | OCHA COD-AB Pakistan v01, Swat divided into Swat and Bar Swat | CC BY-IGO |
