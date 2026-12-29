@@ -20,7 +20,7 @@ function notesHTML(F, L0, B0) {
 <li>VIIRS (S-NPP, NOAA-20, NOAA-21) detects smaller fires than MODIS. A change of sensor is not a change in fire activity.</li>
 <li><b>NASA ended S-NPP fire data on 2 November 2026</b> and Terra observations on 1 December 2026. MODIS now comes from Aqua only and has lost its morning pass, so MODIS counts after that date are not comparable with earlier years. Use NOAA-20 or NOAA-21 for present fires.</li>
 <li>MODIS had mainly one satellite (Terra) until Aqua joined in mid-2002. The S-NPP record starts on 20 January 2012 and NOAA-20 on 1 April 2018.</li>
-<li>FIRMS labels the standard MODIS records here as version 6.03 up to December 2022 and 61.03 from January 2023. A small effect of this change on the counts cannot be excluded.</li>
+<li>All standard MODIS records in FIRMS are Collection 6.1, as ${link("https://forum.earthdata.nasa.gov/viewtopic.php?t=8461", "confirmed by the FIRMS team")}. The records here carry the version label 6.03 up to December 2022 and 61.03 from January 2023; the two labels do not mean two collections.</li>
 <li>Year-to-year differences also reflect cloud and overpass conditions. The charts are descriptive and are not a trend test.</li></ul></section>
 
 <section><h2>Burned area</h2><ul>
@@ -65,7 +65,7 @@ function notesHTML(F, L0, B0) {
 <li>The boundaries are for display and do not imply any official position.</li></ul></section>
 
 <section><h2>Sources</h2><ul>
-<li>${link("https://firms.modaps.eosdis.nasa.gov/", "NASA FIRMS")} active fire data: MODIS standard product MCD14ML (doi:10.5067/FIRMS/MODIS/MCD14ML), VIIRS 375 m Collection 2 for S-NPP, NOAA-20 and NOAA-21. ${link("https://www.earthdata.nasa.gov/data/tools/firms/faq", "FIRMS questions and answers")}. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).</li>
+<li>${link("https://firms.modaps.eosdis.nasa.gov/", "NASA FIRMS")} active fire data: MODIS standard product MCD14ML, Collection 6.1 (doi:10.5067/FIRMS/MODIS/MCD14ML), VIIRS 375 m Collection 2 for S-NPP, NOAA-20 and NOAA-21. ${link("https://www.earthdata.nasa.gov/data/tools/firms/faq", "FIRMS questions and answers")}. We acknowledge the use of data from NASA's FIRMS (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).</li>
 <li>${link("https://www.earthdata.nasa.gov/news/blog/transitioning-from-suomi-npp-viirs-omps-what-firms-users-need-know", "End of S-NPP data in FIRMS")} and ${link("https://www.earthdata.nasa.gov/news/blog/transitioning-away-from-modis-terra-firms", "end of Terra MODIS")}</li>
 <li>${link("https://doi.org/10.5067/MODIS/MCD64A1.061", "NASA MCD64A1 v061")} burned area. ${link("https://doi.org/10.5281/zenodo.21807914", "Su (2026), fire events")}, CC BY 4.0, subset for the Division. Terrain and elevation: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>
 <li>${link("https://data.humdata.org/dataset/cod-ab-pak", "OCHA COD-AB Pakistan")}, CC BY-IGO, modified. ${link("https://esa-worldcover.org/", "ESA WorldCover 2021 v200")}, CC BY 4.0, &copy; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. Map software: Leaflet.</li></ul></section>`;

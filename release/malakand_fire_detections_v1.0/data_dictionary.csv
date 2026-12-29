@@ -14,7 +14,7 @@ frp_mw,number,MW,Fire radiative power of the pixel
 confidence_firms,text,,"Original FIRMS value: percent for MODIS; l, n or h for VIIRS"
 confidence_level,text,,"low, nominal or high. MODIS: below 30 low, 30 to 79 nominal, 80 and above high"
 firms_type,integer,,FIRMS hot spot type; 0 = presumed vegetation fire. Other types were removed
-firms_version,text,,Collection and version as given by FIRMS
+firms_version,text,,Version label as given by FIRMS; all MODIS records are Collection 6.1 whatever the label
 district,text,,District that holds the pixel centre
 tehsil,text,,Tehsil that holds the pixel centre
 elevation_m,integer,m,"Copernicus DEM GLO-30, 100 m mean, at the pixel centre"
