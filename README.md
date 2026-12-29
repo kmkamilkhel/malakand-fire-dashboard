@@ -24,6 +24,7 @@ Downloads can be stopped and started again; finished pieces are kept. FIRMS allo
 | `02c_fire_events.py` | takes the Division out of the global fire-event dataset (once) |
 | `03_build_data.py` | builds the detection table and the data files of the page |
 | `04_release_table.py` | writes the cleaned, documented detection table to `release/` |
+| `05a_fire_footprints.py`, `05b_burn_check.py`, `05c_burn_summary.py` | compare Sentinel-2 or Landsat images before and after each fire event and at places without fire; run `03_build_data.py` again to put the result on the page |
 | `burn_severity.py` | burn severity report for one fire |
 | `view_plots.py` | one local page with all plots (`view_plots.bat`) |
 

@@ -13,7 +13,8 @@ const ZONE = [`Below ${fmt(L0.zones[0])} m`, `${fmt(L0.zones[0])} to ${fmt(L0.zo
 const BELT = ["scrub and broad-leaved", "chir pine", "temperate forest", "subalpine and higher"];
 const zoneOf = e => e < L0.zones[0] ? 0 : e < L0.zones[1] ? 1 : e < L0.zones[2] ? 2 : 3;
 const label = s => s === "MODIS" ? "MODIS" : "VIIRS " + s, UP = d => d === "Bar Swat" ? "Bar Swat (Upper Swat)" : d;
-let current = [], burnedNow = [], eventsNow = [], unitIsTehsil = false, shownDistrict = "-1", yearBack = null;
+const BURN = ["No clear image", "Burn seen", "No burn seen"], RING = [{color: "#767676", dashArray: "1 4"}, {color: "#005a8c"}, {color: "#005a8c", dashArray: "5 4"}];
+let current = [], burnedNow = [], eventsAll = [], eventsNow = [], unitIsTehsil = false, shownDistrict = "-1", yearBack = null;
 /* ---------- filters ---------- */
 const opt = (el, list) => { el.innerHTML = list.map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); };
 opt($("f-dist"), [[-1, "All districts"], ...L0.districts.map((d, i) => [i, UP(d)])]);
@@ -40,6 +41,7 @@ $("f-sensor").onchange = () => { setYears(false); draw(); };
 $("f-y0").onchange = () => { if (+$("f-y0").value > +$("f-y1").value) $("f-y1").value = $("f-y0").value; draw(); };
 $("f-y1").onchange = () => { if (+$("f-y1").value < +$("f-y0").value) $("f-y0").value = $("f-y1").value; draw(); };
 ["f-dist", "f-zone", "f-lc", "f-conf"].forEach(k => { $(k).onchange = draw; });
+$("f-burn").onchange = () => { draw(); if (+$("f-burn").value >= 0 && !map.hasLayer(fires)) map.addLayer(fires); };
 $("filters").addEventListener("reset", () => setTimeout(() => {
   months.clear(); document.querySelectorAll("#f-months button").forEach(b => b.setAttribute("aria-pressed", "false"));
   setYears(false); draw();
@@ -75,7 +77,7 @@ function legend() {
   if (map.hasLayer(points)) out.push(`<span><i class="dot"></i>Fire detection (pixel centre)</span>`);
   if (map.hasLayer(repeat)) out.push("<span>Years with detections in a 2 km cell:</span>" + STEP.map((k, i) => sw(k[1], STEP[i + 1] ? (STEP[i + 1][0] - 1 > k[0] ? `${k[0]} to ${STEP[i + 1][0] - 1}` : k[0]) : `${k[0]} or more`)).join(""));
   if (map.hasLayer(burnt)) out.push(sw("#6b2d14", "Burned 500 m pixel"));
-  if (map.hasLayer(fires)) out.push(`<span><i class="ring"></i>Fire event (circle grows with size)</span>`);
+  if (map.hasLayer(fires)) out.push(`<span>Fire event (circle grows with size):</span>`, ...[[1, "ring"], [2, "ring dash"], [0, "ring dots"]].map(([k, c]) => `<span><i class="${c}"></i>${BURN[k].toLowerCase()}</span>`));
   if (map.hasLayer(cover)) out.push(L0.classes.map(k => sw(k.colour, k.name)).join(""));
   $("legend").innerHTML = out.join("");
 }
@@ -155,7 +157,10 @@ function spark(y, years, top) {
 const HEAT = [[1, "#fff0cf", "#1a1a1a"], [10, "#fbd98a", "#1a1a1a"], [25, "#f0a552", "#1a1a1a"], [50, "#e07b52", "#1a1a1a"], [100, "#8f403d", "#fff"], [200, "#442817", "#fff"]];
 
 function draw() {
-  [current, burnedNow, eventsNow] = select();
+  [current, burnedNow, eventsAll] = select();
+  const wanted = +$("f-burn").value, count = [0, 0, 0];
+  eventsAll.forEach(e => count[e[10]]++);
+  eventsNow = wanted < 0 ? eventsAll : eventsAll.filter(e => e[10] === wanted);
   const q = filters(), S = F.sensors[q.s], units = unitIsTehsil ? L0.tehsils.map((t, i) => ({name: t.name, d: t.d, area: t.area, i})) : L0.districts.map((d, i) => ({name: UP(d), d: i, area: L0.area[i], i}));
   const blank = () => ({n: 0, days: new Set(), y: {}, tree: 0, ba: 0});
   const byY = {}, byM = Array(12).fill(0), cal = {}, U = units.map(blank), D = Array(L0.districts.length).fill(0), Z = [0, 0, 0, 0], C = {}, days = new Set();
@@ -168,7 +173,7 @@ function draw() {
   }
   const baY = {};
   for (const i of burnedNow) { baY[B.a[i]] = (baY[B.a[i]] || 0) + B.km2; U[unitIsTehsil ? B.h[i] : B.r[i]].ba += B.km2; }
-  const n = current.length, ba = burnedNow.length * B.km2, pm = Math.max(...byM), dm = Math.max(...D), top = L0.districts[D.indexOf(dm)], ev = eventsNow[0];
+  const n = current.length, ba = burnedNow.length * B.km2, pm = Math.max(...byM), dm = Math.max(...D), top = L0.districts[D.indexOf(dm)], ev = eventsAll[0];
   const span = q.a === q.b ? `In ${q.a}` : `From ${q.a} to ${q.b}`;
 
   $("k-n").textContent = fmt(n); $("k-n2").textContent = n ? `${pct(night, n)} at night` : "";
@@ -212,7 +217,9 @@ function draw() {
     const d = U[u.i], hy = Object.entries(d.y).sort((x, y) => y[1] - x[1] || x[0] - y[0])[0];
     return `<tr tabindex="0" data-d="${u.d}"><td>${u.name}</td>${unitIsTehsil ? `<td class="l">${UP(L0.districts[u.d])}</td>` : ""}<td>${fmt(d.n)}</td><td>${one(100 * d.n / u.area)}</td><td>${fmt(d.days.size)}</td><td>${one(d.ba)}</td><td>${d.n ? pct(d.tree, d.n) : "none"}</td><td>${hy ? `${hy[0]} (${fmt(hy[1])})` : "none"}</td><td>${hy ? spark(d.y, yk, hy[1]) : ""}</td></tr>`;
   }).join("");
-  $("events").tBodies[0].innerHTML = eventsNow.slice(0, 12).map((e, i) => `<tr tabindex="0" data-i="${i}"><td>${longDate(e[0])}</td><td>${longDate(e[1])}</td><td class="l">${UP(L0.districts[e[4]])}</td><td class="l">${L0.tehsils[e[5]].name}</td><td>${one(e[6])}</td><td>${e[7]}</td><td>${fmt(e[9])}</td></tr>`).join("") || `<tr><td colspan="7">${q.l >= 0 ? "Events have no land-cover class. Set land cover to all classes to see them." : "No fire events match. The event record covers March 2012 to December 2025."}</td></tr>`;
+  $("events").tBodies[0].innerHTML = eventsNow.slice(0, 12).map((e, i) => `<tr tabindex="0" data-i="${i}"><td>${longDate(e[0])}</td><td>${longDate(e[1])}</td><td class="l">${UP(L0.districts[e[4]])}</td><td class="l">${L0.tehsils[e[5]].name}</td><td>${one(e[6])}</td><td>${e[7]}</td><td>${fmt(e[9])}</td><td class="l">${BURN[e[10]]}</td></tr>`).join("") || `<tr><td colspan="8">${q.l >= 0 ? "Events have no land-cover class. Set land cover to all classes to see them." : "No fire events match. The event record covers March 2012 to December 2025."}</td></tr>`;
+  const clear = count[1] + count[2];
+  $("burn-sum").innerHTML = eventsAll.length ? `Burn seen at <b>${fmt(count[1])}</b> of ${fmt(clear)} fire events with clear images${clear ? ` (${pct(count[1], clear)})` : ""}; no burn seen at ${fmt(count[2])}; no clear image for ${fmt(count[0])}.` : "";
 
   drawMap();
   if ($("f-dist").value !== shownDistrict) {
@@ -240,9 +247,9 @@ function drawMap() {
     L.rectangle([[B.y[i] - h, B.x[i] - w], [B.y[i] + h, B.x[i] + w]], {stroke: false, fillColor: "#6b2d14", fillOpacity: .8}).bindPopup(`<b>Burned in ${MONTHS[B.m[i]]} ${B.a[i]}</b> (day ${B.b[i]} of the year)<br>${L0.tehsils[B.h[i]].name}, ${UP(L0.districts[B.r[i]])}, ${fmt(B.e[i])} m<br>Main land cover: ${className[B.l[i]] || "unknown"}`).addTo(burnt);
   }
   if (map.hasLayer(points)) for (const i of current) L.circleMarker([F.y[i], F.x[i]], {radius: 3.2, color: "#fff", weight: .6, fillColor: "#d55e00", fillOpacity: .85}).bindPopup(() => popup(i)).addTo(points);
-  if (map.hasLayer(fires)) for (const e of eventsNow) L.circleMarker([e[3], e[2]], {radius: 3 + 4 * Math.sqrt(e[6]), color: "#005a8c", weight: 1.3, fillColor: "#56b4e9", fillOpacity: .06}).bindPopup(eventText(e)).addTo(fires);
+  if (map.hasLayer(fires)) for (const e of eventsNow) L.circleMarker([e[3], e[2]], {radius: 3 + 4 * Math.sqrt(e[6]), weight: 1.5, ...RING[e[10]], fillColor: "#56b4e9", fillOpacity: e[10] === 1 ? .25 : .04}).bindPopup(eventText(e)).addTo(fires);
 }
-const eventText = e => `<b>Fire event, ${longDate(e[0])} to ${longDate(e[1])}</b><br>${L0.tehsils[e[5]].name}, ${UP(L0.districts[e[4]])}, ${fmt(e[9])} m<br>Detected fire pixels: ${one(e[6])} km²`;
+const eventText = e => `<b>Fire event, ${longDate(e[0])} to ${longDate(e[1])}</b><br>${L0.tehsils[e[5]].name}, ${UP(L0.districts[e[4]])}, ${fmt(e[9])} m<br>Detected fire pixels: ${one(e[6])} km²<br>${e[10] ? `<b>${BURN[e[10]]}</b> in ${e[12] ? "Landsat" : "Sentinel-2"} images: ${e[11]}% of the fire area changed` : "No clear satellite image for a burn check"}`;
 const rowAction = (id, f) => { const h = e => { const r = e.target.closest("tbody tr[tabindex]"); if (r && (e.type === "click" || e.key === "Enter")) f(r); }; $(id).addEventListener("click", h); $(id).addEventListener("keydown", h); };
 rowAction("table", r => { $("f-dist").value = $("f-dist").value === r.dataset.d ? -1 : r.dataset.d; draw(); });
 rowAction("events", r => {
