@@ -1,11 +1,15 @@
 cff-version: 1.2.0
 message: "Please cite this work as below."
-title: "Malakand Fire Dashboard: fire detection table and burn severity workflow"
+title: "Satellite fire detections in Malakand Division, Pakistan, 2001 to 2026: detection table, dashboard and burn severity workflow"
 version: 1.0.0
 date-released: 2026-12-28
 authors:
   - family-names: Mehmood
     given-names: Kaleem
+    orcid: "https://orcid.org/0000-0002-7996-8684"
     affiliation: "University of Swat"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
+doi: 10.5281/zenodo.25720078
 repository-code: "https://github.com/kmkamilkhel/malakand-fire-dashboard"
